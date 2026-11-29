@@ -11,19 +11,19 @@ The adapter is written from scratch; code of other adapters is not used as a tem
 
 ## Layout
 
-| Path                         | Content                                                                             |
-| ---------------------------- | ----------------------------------------------------------------------------------- |
-| `src/main.ts`                | Adapter class: configuration, poll loop, object creation, write handling            |
-| `src/lib/transport.ts`       | `ChargerTransport` interface: `read(keys)` and `write(key, value)`                  |
-| `src/lib/httpV2Transport.ts` | Local HTTP API v2 (`/api/status?filter=…`, `/api/set?key=<json>`)                   |
-| `src/lib/datapoints.ts`      | Table of all states: id, API keys, type, role, unit, value list, read/write mapping |
-| `src/i18n/<lang>.json`       | Names of channels and states, key = id below the device (`src/lib/i18n.ts`)         |
-| `src/lib/*.test.ts`          | Unit tests, compiled to `build/` and run from there (not part of the npm package)   |
-| `admin/jsonConfig.json`      | Instance settings; texts in `admin/i18n/<lang>.json`                                |
-| `test/package.js`            | Validation of `package.json` and `io-package.json`                                  |
-| `test/integration.js`        | Starts the adapter in a real js-controller                                          |
-| `scripts/check-release.mjs`  | Checks versions, news and release notes before a release                            |
-| `docs/de/README.md`          | German readme; keep it in step with `README.md`                                     |
+| Path                         | Content                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| `src/main.ts`                | Adapter class: configuration, poll loop, object creation, write handling             |
+| `src/lib/transport.ts`       | `ChargerTransport` interface: `read(keys)` and `write(key, value)`                   |
+| `src/lib/httpV2Transport.ts` | Local HTTP API v2 (`/api/status?filter=…`, `/api/set?key=<json>`)                    |
+| `src/lib/datapoints.ts`      | Table of all states: id, API keys, type, role, unit, value list, read/write mapping  |
+| `src/i18n/<lang>.json`       | Names of channels and states, key = id below the device (`src/lib/i18n.ts`)          |
+| `src/lib/*.test.ts`          | Unit tests, compiled to `build/` and run from there (not part of the npm package)    |
+| `admin/jsonConfig.json`      | Instance settings; texts in `admin/i18n/<lang>.json`                                 |
+| `test/package.js`            | Validation of `package.json` and `io-package.json`                                   |
+| `test/integration.js`        | Starts the adapter in a real js-controller                                           |
+| `scripts/check-release.mjs`  | Checks versions, news and release notes before a release                             |
+| `doc/de/README.md`           | German readme; keep it in step with `README.md` (`common.docs` in `io-package.json`) |
 
 ## Tools
 
@@ -145,7 +145,7 @@ npm and creates the GitHub release.
 1. Below the placeholder `### **WORK IN PROGRESS**` in the changelog of `README.md` add one line per change
    (`- …`). The release script turns these lines into the changelog entry and into `common.news` of
    `io-package.json`, translated into all ioBroker languages.
-2. Write the release notes in `docs/release-notes/<new version>.md` (see below).
+2. Write the release notes in `doc/release-notes/<new version>.md` (see below).
 3. Commit both. The working tree must be clean; run all checks including the integration test.
 4. Run `npm run release patch` (or `minor`, `major`). The script raises the version in `package.json` and
    `io-package.json` and updates changelog and news. It then runs `npm run release:check`: build, then
@@ -171,7 +171,7 @@ The ioBroker repository has two channels: **latest** (beta) always offers the ne
 **stable** offers one fixed, tested version. There is no separate alpha or nightly channel. Pre-releases are
 therefore distributed through npm and GitHub only:
 
-1. Write changelog lines and release notes as for a normal release (`docs/release-notes/<version>.md`, e.g.
+1. Write changelog lines and release notes as for a normal release (`doc/release-notes/<version>.md`, e.g.
    `0.2.0-beta.0.md`).
 2. Run the release script with a pre-release bump and an identifier:
     - `npm run release preminor beta`: 0.1.3 → 0.2.0-beta.0
@@ -189,7 +189,7 @@ Check with `npm view iobroker.go-e-wallbox dist-tags` that `latest` still points
 
 ### Release notes
 
-Every version gets a file `docs/release-notes/<version>.md` with an English and a German part. Each part answers
+Every version gets a file `doc/release-notes/<version>.md` with an English and a German part. Each part answers
 three questions: what changed, what it means for users (states, settings, scripts, anything to do after the update)
 and why the change was made. The short entry in `common.news` is what the admin interface shows; the release notes
 are the full description.

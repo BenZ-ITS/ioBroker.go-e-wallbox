@@ -89,6 +89,10 @@
     "nogit": true,
     "extIcon": "https://raw.githubusercontent.com/BenZ-ITS/ioBroker.go-e-wallbox/main/admin/go-e-wallbox.png",
     "readme": "https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/blob/main/README.md",
+    "docs": {
+      "en": "README.md",
+      "de": "doc/de/README.md"
+    },
     "loglevel": "info",
     "tier": 2,
     "mode": "daemon",

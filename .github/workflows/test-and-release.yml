@@ -92,4 +92,4 @@ jobs:
               run: |
                   version="${GITHUB_REF_NAME#v}"
                   gh release upload "$GITHUB_REF_NAME" "iobroker.go-e-wallbox-$version.tgz" --clobber
-                  gh release edit "$GITHUB_REF_NAME" --title "$version" --notes-file "docs/release-notes/$version.md"
+                  gh release edit "$GITHUB_REF_NAME" --title "$version" --notes-file "doc/release-notes/$version.md"

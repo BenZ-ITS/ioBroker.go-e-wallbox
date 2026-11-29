@@ -584,7 +584,7 @@ export const DATAPOINTS: readonly Datapoint[] = [
         id: 'pv.useSurplus',
         keys: ['fup'],
         type: 'boolean',
-        role: 'switch',
+        role: 'switch.enable',
         read: booleanOf('fup'),
         write: booleanTo('fup'),
     },
@@ -646,7 +646,8 @@ export const DATAPOINTS: readonly Datapoint[] = [
         id: 'settings.ledBrightness',
         keys: ['lbr'],
         type: 'number',
-        role: 'level.dimmer',
+        // device scale 0–255, not a percentage, so not level.dimmer
+        role: 'level',
         min: 0,
         max: 255,
         read: numberOf('lbr'),

@@ -1,6 +1,6 @@
 // Checks that a version is ready for release:
 // package.json and io-package.json agree (and match the tag, if one is given), common.news has an
-// English and a German entry, and docs/release-notes/<version>.md has an English and a German part.
+// English and a German entry, and doc/release-notes/<version>.md has an English and a German part.
 //
 // Usage: node scripts/check-release.mjs [v<version>]
 import { existsSync, readFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const news = ioPackage.common.news?.[version];
 if (!news?.en || !news?.de) {
     problems.push(`io-package.json common.news has no English and German entry for ${version}`);
 }
-const notes = `docs/release-notes/${version}.md`;
+const notes = `doc/release-notes/${version}.md`;
 if (!existsSync(notes)) {
     problems.push(`${notes} is missing`);
 } else {

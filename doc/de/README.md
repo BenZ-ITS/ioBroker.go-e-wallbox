@@ -52,7 +52,7 @@ einer Paketdatei (`.tgz`) installiert:
 
 1. Die Paketdatei `iobroker.go-e-wallbox-<Version>.tgz` aus den Releases dieses Repos laden. Die Datei nicht
    umbenennen: ioBroker leitet den Adapternamen aus dem Dateinamen ab. Selbst bauen lässt sie sich wie in
-   [docs/DEVELOPMENT.md](../DEVELOPMENT.md#installing-a-package-file) beschrieben.
+   [DEVELOPMENT.md](../../DEVELOPMENT.md#installing-a-package-file) beschrieben.
 2. **Adapter** öffnen und den **Expertenmodus** einschalten (Kopf-Symbol unten im Seitenmenü). Er gilt nur für die
    aktuelle Browsersitzung.
 3. In der Leiste auf das **GitHub-Symbol** klicken („Installieren aus eigener URL“) und einen dieser Reiter wählen:
@@ -164,16 +164,7 @@ geänderten Werten aktualisiert. Ein kurzes Abfrageintervall überflutet das Sys
 
 ## Entwicklung
 
-```bash
-npm install
-npm run check   # Typprüfung
-npm run lint
-npm test        # Unit- und Pakettests
-npm run test:integration   # startet den Adapter in einem echten js-controller
-```
-
-Aufbau, Konventionen und der Ablauf einer Veröffentlichung stehen (auf Englisch) in
-[docs/DEVELOPMENT.md](../DEVELOPMENT.md).
+Siehe [DEVELOPMENT.md](../../DEVELOPMENT.md) (auf Englisch).
 
 ## Änderungen und Lizenz
 

@@ -57,6 +57,11 @@ describe('datapoints', () => {
         }
     });
 
+    it('use the agreed roles for brightness and PV surplus', () => {
+        assert.equal(datapoint('settings.ledBrightness').role, 'level');
+        assert.equal(datapoint('pv.useSurplus').role, 'switch.enable');
+    });
+
     it('read plain values', () => {
         assert.equal(datapoint('charging.forceState').read(STATUS), 1);
         assert.equal(datapoint('charging.allowed').read(STATUS), false);

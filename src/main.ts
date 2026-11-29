@@ -43,7 +43,7 @@ class GoEWallbox extends utils.Adapter {
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'go-e-wallbox' });
-        this.on('ready', () => this.onReady());
+        this.on('ready', () => this.runSafely(this.onReady(), 'Start'));
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('unload', callback => this.onUnload(callback));
     }
@@ -89,7 +89,7 @@ class GoEWallbox extends utils.Adapter {
 
         await this.subscribeStatesAsync('*');
         for (const charger of this.chargers) {
-            void this.poll(charger);
+            this.runSafely(this.poll(charger), charger.label);
         }
     }
 
@@ -128,7 +128,7 @@ class GoEWallbox extends utils.Adapter {
             if (!this.unloaded) {
                 const delay = charger.refreshSoon ? REFRESH_AFTER_WRITE_MS : this.pollIntervalMs;
                 charger.refreshSoon = false;
-                charger.timer = this.setTimeout(() => void this.poll(charger), delay);
+                charger.timer = this.setTimeout(() => this.runSafely(this.poll(charger), charger.label), delay);
             }
         }
     }
@@ -144,7 +144,10 @@ class GoEWallbox extends utils.Adapter {
             return;
         }
         this.clearTimeout(charger.timer);
-        charger.timer = this.setTimeout(() => void this.poll(charger), REFRESH_AFTER_WRITE_MS);
+        charger.timer = this.setTimeout(
+            () => this.runSafely(this.poll(charger), charger.label),
+            REFRESH_AFTER_WRITE_MS,
+        );
     }
 
     private async registerDevice(charger: Charger, status: ChargerStatus): Promise<void> {
@@ -293,12 +296,12 @@ class GoEWallbox extends utils.Adapter {
         const datapoint = WRITABLE.get(stateId);
         if (!datapoint?.write) {
             this.log.warn(`${charger.label}: ${stateId} cannot be written`);
-            void this.restoreState(charger, stateId);
+            this.runSafely(this.restoreState(charger, stateId), charger.label);
             return;
         }
         if (this.config.readOnly) {
             this.log.warn(`${charger.label}: ${stateId} not sent, the adapter is in read-only mode`);
-            void this.restoreState(charger, stateId);
+            this.runSafely(this.restoreState(charger, stateId), charger.label);
             return;
         }
         let apiValue: unknown;
@@ -306,7 +309,7 @@ class GoEWallbox extends utils.Adapter {
             apiValue = datapoint.write.toApi(state.val);
         } catch (error) {
             this.log.warn(`${charger.label}: ${stateId} rejected – ${errorText(error)}`);
-            void this.restoreState(charger, stateId);
+            this.runSafely(this.restoreState(charger, stateId), charger.label);
             return;
         }
         const { key } = datapoint.write;
@@ -328,6 +331,19 @@ class GoEWallbox extends utils.Adapter {
                 await this.restoreState(charger, stateId);
             }
         });
+        // keep the queue usable even if restoring the state failed
+        charger.writeQueue = charger.writeQueue.catch(error => this.log.error(`${charger.label}: ${errorText(error)}`));
+    }
+
+    /**
+     * Runs an asynchronous task from a synchronous context and logs a failure instead of leaving the promise
+     * rejected without a handler (which would make the process restart).
+     *
+     * @param task running task
+     * @param context prefix for the log message
+     */
+    private runSafely(task: Promise<void>, context: string): void {
+        task.catch(error => this.log.error(`${context}: ${errorText(error)}`));
     }
 
     /**

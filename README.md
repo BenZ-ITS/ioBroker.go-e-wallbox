@@ -2,7 +2,7 @@
 
 # ioBroker.go-e-wallbox
 
-**English** · [Deutsch](docs/de/README.md)
+**English** · [Deutsch](doc/de/README.md)
 
 Lean device mirror for **go-e Charger** wallboxes ([manufacturer website](https://go-e.com/en/)).
 
@@ -44,7 +44,7 @@ host name.
 Open **Adapters** in the admin interface, search for **go-e-wallbox** and install it. Leave "Create instance" checked.
 
 The adapter is not listed in the ioBroker adapter repository yet. Until it is, and for test versions, install it from
-a package file as described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#installing-a-package-file).
+a package file as described in [DEVELOPMENT.md](DEVELOPMENT.md#installing-a-package-file).
 
 ### 3. Configure the instance
 
@@ -133,15 +133,7 @@ their value changes, so a short poll interval does not flood the system.
 
 ## Development
 
-```bash
-npm install
-npm run check   # type check
-npm run lint
-npm test        # unit and package tests
-npm run test:integration   # starts the adapter in a real js-controller
-```
-
-Architecture, conventions and the release procedure are described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
 
@@ -149,6 +141,15 @@ Architecture, conventions and the release procedure are described in [docs/DEVEL
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- `settings.ledBrightness` now has the role `level` (the wallbox uses 0–255, not percent), `pv.useSurplus` the role
+  `switch.enable`
+- Errors in background tasks (polling, restoring a refused value) are logged instead of restarting the adapter
+- German readme moved to `doc/de/`, development notes to `DEVELOPMENT.md`; the documentation is registered in
+  `io-package.json`
+- Updated the test framework (`@iobroker/testing` 6.3.4)
+
 ### 0.1.4 (2026-11-17)
 
 - State and channel names in all languages of ioBroker
