@@ -141,7 +141,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.5 (2026-11-29)
 
 - `settings.ledBrightness` now has the role `level` (the wallbox uses 0–255, not percent), `pv.useSurplus` the role
   `switch.enable`
