@@ -98,9 +98,9 @@ changes to `main.ts` or `io-package.json`.
 
 ## Installing a package file
 
-Before the adapter is listed in the ioBroker repository, and for test versions, it is installed from a package file
-(`.tgz`). Installing directly from the GitHub repository URL does **not** work: the repository contains only the
-TypeScript sources, the compiled code is part of the package file.
+The adapter is not listed in the ioBroker repository; it is installed from a package file (`.tgz`). Installing
+directly from the GitHub repository URL does **not** work: the repository contains only the TypeScript sources, the
+compiled code is part of the package file.
 
 1. Download `iobroker.go-e-wallbox-<version>.tgz` from the releases of this repository, or build it on any computer
    with Node.js 22 or newer:

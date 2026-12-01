@@ -4,6 +4,11 @@
 
 **English** · [Deutsch](doc/de/README.md)
 
+> **Status:** This adapter is maintained for the author's own use only. It is not listed in the ioBroker adapter
+> repository, and the npm package is deprecated and gets no new versions. Issues and feature requests are welcome on
+> [GitHub](https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/issues). If you are looking for a ready-to-use go-e
+> adapter, use one of the adapters in the ioBroker adapter list.
+
 Lean device mirror for **go-e Charger** wallboxes ([manufacturer website](https://go-e.com/en/)).
 
 The adapter exposes the values of the official local HTTP API v2 as ioBroker states – readable and, where the API
@@ -28,9 +33,9 @@ If you want a ready-made PV surplus controller, an adapter with built-in control
 
 > **Tested with:** go-eCharger **V4**, firmware **60.5** – reading, writing a changed value, rejecting invalid values
 > and picking up changes made in the go-e app. **No other model or firmware version has been tested.** Other devices
-> with the local HTTP API v2 will probably work, but states may be missing or behave differently. Reports are welcome.
+> with the local HTTP API v2 will probably work, but states may be missing or behave differently.
 
-Support for the legacy API v1 (older hardware) is planned; the state layout will stay the same.
+Chargers that only offer the legacy API v1 (older hardware) are not supported.
 
 ## Installation
 
@@ -41,10 +46,8 @@ host name.
 
 ### 2. Install the adapter
 
-Open **Adapters** in the admin interface, search for **go-e-wallbox** and install it. Leave "Create instance" checked.
-
-The adapter is not listed in the ioBroker adapter repository yet. Until it is, and for test versions, install it from
-a package file as described in [DEVELOPMENT.md](DEVELOPMENT.md#installing-a-package-file).
+The adapter is not listed in the ioBroker adapter repository. Install it from a package file as described in
+[DEVELOPMENT.md](DEVELOPMENT.md#installing-a-package-file).
 
 ### 3. Configure the instance
 
@@ -60,7 +63,7 @@ enabled.
 
 ### Update
 
-Update the adapter on the **Adapters** page. Instance and settings are kept.
+Install the package file of the newer version the same way. Instance and settings are kept.
 
 ### Uninstall
 

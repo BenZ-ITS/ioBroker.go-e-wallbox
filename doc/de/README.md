@@ -4,6 +4,12 @@
 
 [English](../../README.md) · **Deutsch**
 
+> **Stand:** Dieser Adapter wird nur noch für den Eigenbedarf des Autors gepflegt. Er ist nicht im
+> ioBroker-Adapterverzeichnis gelistet, und das npm-Paket ist als veraltet („deprecated“) markiert und bekommt keine
+> neuen Versionen. Fehlermeldungen und Funktionswünsche sind auf
+> [GitHub](https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/issues) willkommen. Wer einen fertigen go-e-Adapter
+> sucht, nimmt einen der Adapter aus der ioBroker-Adapterliste.
+
 Schlanker Geräte-Spiegel für **go-e Charger** Wallboxen.
 
 Der Adapter stellt die Werte der offiziellen lokalen HTTP-API v2 als ioBroker-Datenpunkte bereit – lesend und, wo die
@@ -31,9 +37,9 @@ Wenn du eine fertige PV-Überschussregelung suchst, ist ein Adapter mit eingebau
 > **Getestet mit:** go-eCharger **V4**, Firmware **60.5** – Lesen, Schreiben eines geänderten Werts, Ablehnen
 > ungültiger Werte und Übernahme von Änderungen aus der go-e-App. **Andere Modelle oder Firmware-Versionen sind nicht
 > getestet.** Andere Geräte mit lokaler HTTP-API v2 funktionieren wahrscheinlich, es können aber Datenpunkte fehlen
-> oder sich anders verhalten. Rückmeldungen sind willkommen.
+> oder sich anders verhalten.
 
-Unterstützung für die ältere API v1 (ältere Hardware) ist geplant; die Struktur der Datenpunkte bleibt dabei gleich.
+Wallboxen, die nur die ältere API v1 bieten (ältere Hardware), werden nicht unterstützt.
 
 ## Installation
 
@@ -44,11 +50,7 @@ Hostnamen verwenden.
 
 ### 2. Adapter installieren
 
-In der Admin-Oberfläche **Adapter** öffnen, nach **go-e-wallbox** suchen und installieren. „Instanz erstellen“
-angehakt lassen.
-
-Der Adapter ist noch nicht im ioBroker-Adapterverzeichnis gelistet. Bis dahin, und für Testversionen, wird er aus
-einer Paketdatei (`.tgz`) installiert:
+Der Adapter ist nicht im ioBroker-Adapterverzeichnis gelistet. Er wird aus einer Paketdatei (`.tgz`) installiert:
 
 1. Die Paketdatei `iobroker.go-e-wallbox-<Version>.tgz` aus den Releases dieses Repos laden. Die Datei nicht
    umbenennen: ioBroker leitet den Adapternamen aus dem Dateinamen ab. Selbst bauen lässt sie sich wie in
@@ -89,8 +91,7 @@ eingeschaltet ist.
 
 ### Aktualisieren
 
-Den Adapter auf der Seite **Adapter** aktualisieren; bei einer Installation aus einer Paketdatei die Paketdatei der
-neueren Version auf demselben Weg installieren. Instanz und Einstellungen bleiben erhalten.
+Die Paketdatei der neueren Version auf demselben Weg installieren. Instanz und Einstellungen bleiben erhalten.
 
 ### Deinstallieren
 
