@@ -60,7 +60,7 @@ Der Adapter ist nicht im ioBroker-Adapterverzeichnis gelistet. Er wird aus einer
 3. In der Leiste auf das **GitHub-Symbol** klicken („Installieren aus eigener URL“) und einen dieser Reiter wählen:
     - **Aus Datei**: die `.tgz` auf dem eigenen Rechner auswählen.
     - **Benutzerdefiniert**: eine Adresse der `.tgz` eintragen, die der ioBroker-Host erreichen kann, oder den Pfad
-      der Datei auf dem ioBroker-Host. Für eine veröffentlichte Version funktioniert die npm-Adresse
+      der Datei auf dem ioBroker-Host. Versionen bis 0.1.5 gibt es auch auf npm:
       `https://registry.npmjs.org/iobroker.go-e-wallbox/-/iobroker.go-e-wallbox-<Version>.tgz`. Adressen auf
       `github.com`, auch der Download-Link eines GitHub-Releases, werden abgelehnt („Cannot install from GitHub“);
       solche Dateien herunterladen und **Aus Datei** nehmen.

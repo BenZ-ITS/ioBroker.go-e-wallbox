@@ -33,7 +33,7 @@ The adapter is written from scratch; code of other adapters is not used as a tem
 | [`@iobroker/eslint-config`](https://github.com/ioBroker/eslint-config)      | Lint and formatting rules (`npm run lint`, `--fix` formats)          |
 | [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev)          | `npm run translate`: fills in missing languages                      |
 | [`@alcalzone/release-script`](https://github.com/AlCalzone/release-script)  | `npm run release`: version, changelog, news, commit, tag, push       |
-| ioBroker GitHub actions (`testing-action-check`, `-adapter`, `-deploy`)     | CI: checks, tests on all systems, npm publication and GitHub release |
+| ioBroker GitHub actions (`testing-action-check`, `-adapter`)                | CI: checks and tests on all systems                                  |
 | [`@iobroker/repochecker`](https://github.com/ioBroker/ioBroker.repochecker) | Requirements of the ioBroker repository (run with `npx`, see below)  |
 | Dependabot                                                                  | Monthly dependency update pull requests                              |
 
@@ -120,7 +120,7 @@ compiled code is part of the package file.
 3. Click the **GitHub icon** in the toolbar and choose one of these tabs:
     - **From file**: select the `.tgz` on your computer.
     - **Custom**: enter a URL of the `.tgz` that the ioBroker host can reach, or the path of the file on the ioBroker
-      host. For a published version the npm address works:
+      host. Versions up to 0.1.5 are also available on npm:
       `https://registry.npmjs.org/iobroker.go-e-wallbox/-/iobroker.go-e-wallbox-<version>.tgz`. Addresses on
       `github.com`, including the download link of a GitHub release, are refused ("Cannot install from GitHub");
       download such a file and use **From file** instead.
@@ -139,8 +139,8 @@ A newer package file is installed the same way; instance and settings are kept.
 ## Releasing
 
 Releases are made with the [release script](https://github.com/AlCalzone/release-script) (`.releaseconfig.json`,
-plugins `iobroker`, `license` and `manual-review`). The GitHub workflow then tests the tag, publishes the package to
-npm and creates the GitHub release.
+plugins `iobroker`, `license` and `manual-review`). The GitHub workflow then tests the tag and creates the GitHub
+release with the package file. Nothing is published to npm.
 
 1. Below the placeholder `### **WORK IN PROGRESS**` in the changelog of `README.md` add one line per change
    (`- …`). The release script turns these lines into the changelog entry and into `common.news` of
@@ -156,20 +156,19 @@ npm and creates the GitHub release.
    translated and can be wrong; correct the German text by hand. **The default answer is "yes"**, so do not just
    press Enter. After "yes" the script commits, tags `v<version>` and pushes both.
 
+6. The workflow runs all tests for the tag and checks the release metadata again. The job `release` then creates the
+   GitHub release: title = version, text = release notes, the `.tgz` from `npm pack` attached.
+7. Check the GitHub release (package file and text).
+
 `npm run release patch -- --dry` shows what would happen without changing anything. A dry run only prints the
-`release:check` command; it does not run it. 6. The workflow runs all tests for the tag, checks the release metadata again, publishes to npm (`deploy` job) and
-creates the GitHub release. The job `release-notes` attaches the `.tgz` from `npm pack` and replaces the text of
-the release with the release notes. 7. Check the result: `npm view iobroker.go-e-wallbox version dist-tags` and the GitHub release (package file and
-text).
+`release:check` command; it does not run it.
 
 If a release step fails after the tag was pushed, fix the cause, delete the tag (`git push origin :refs/tags/v<version>`
 and `git tag -d v<version>`) and release a new patch version rather than moving the tag.
 
 ### Pre-releases (alpha, beta, release candidate)
 
-The ioBroker repository has two channels: **latest** (beta) always offers the newest regular version on npm, and
-**stable** offers one fixed, tested version. There is no separate alpha or nightly channel. Pre-releases are
-therefore distributed through npm and GitHub only:
+Pre-releases are GitHub releases marked as pre-release:
 
 1. Write changelog lines and release notes as for a normal release (`doc/release-notes/<version>.md`, e.g.
    `0.2.0-beta.0.md`).
@@ -177,15 +176,10 @@ therefore distributed through npm and GitHub only:
     - `npm run release preminor beta`: 0.1.3 → 0.2.0-beta.0
     - `npm run release prepatch alpha`: 0.1.3 → 0.1.4-alpha.0
     - `npm run release prerelease`: 0.2.0-beta.0 → 0.2.0-beta.1
-3. The workflow publishes versions with a hyphen under the npm tag **`next`** (not `latest`) and marks the GitHub
-   release as a **pre-release**. Users on the regular channels do not receive it.
-4. Testers install it in the admin (expert mode, "Install from custom URL" → **Custom**) with
-   `https://registry.npmjs.org/iobroker.go-e-wallbox/-/iobroker.go-e-wallbox-<version>.tgz`, or download the `.tgz`
-   of the GitHub pre-release and use **From file**.
-5. The final version follows with the normal bump: `npm run release minor` turns 0.2.0-beta.1 into 0.2.0, which is
-   published as `latest` and reaches the latest channel.
-
-Check with `npm view iobroker.go-e-wallbox dist-tags` that `latest` still points to the last regular version.
+3. The workflow marks the GitHub release of a version with a hyphen as a **pre-release**.
+4. Testers download the `.tgz` of the GitHub pre-release and install it with **From file** (see "Installing a
+   package file").
+5. The final version follows with the normal bump: `npm run release minor` turns 0.2.0-beta.1 into 0.2.0.
 
 ### Release notes
 
@@ -214,17 +208,10 @@ are the full description.
 
 ## How the package is published
 
-- npm publishes `iobroker.go-e-wallbox` only from the `deploy` job of this repository's workflow, using
-  [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored anywhere.
-- The trusted publisher on npmjs.com (package → **Settings**) is GitHub Actions, repository
-  `BenZ-ITS/ioBroker.go-e-wallbox`, workflow `test-and-release.yml`, no environment. Under "Allowed actions",
-  **Allow npm publish** must be checked; without it the workflow may only stage a publication, which then needs a
-  manual approval.
-- "Publishing access" requires two-factor authentication and disallows tokens that bypass it. npm accepts only
-  WebAuthn for two-factor authentication (a security key or a passkey, for example from a password manager).
-- A trusted publisher can only be added to a package that exists. The first version was therefore published once
-  with a short-lived token, which was deleted afterwards.
-- The ioBroker organisation is owner of the npm package as well (`bluefox`), as the ioBroker repository requires.
+- New versions are published only as GitHub releases with the package file (`.tgz`) attached. The job `release` of
+  this repository's workflow creates them with the token GitHub Actions provides; no secret is needed.
+- The npm package `iobroker.go-e-wallbox` is deprecated and gets no new versions. Versions up to 0.1.5 remain
+  available there.
 
 ## Repository checker
 
@@ -242,24 +229,18 @@ npx -y @iobroker/repochecker@latest https://github.com/BenZ-ITS/ioBroker.go-e-wa
   version; the local run is authoritative.
 - Expected without a login: warnings that job logs cannot be read (W3050, W3052).
 
-## Publishing in the ioBroker repository
+## ioBroker repository
 
-The requirements are listed in [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#readme).
-Check them again before each step; they change.
-
-1. The repository checker reports no errors.
-2. Add the adapter to the **latest** (beta) repository: on [iobroker.dev](https://www.iobroker.dev) log in with
-   GitHub, open the adapter, **manage → ADD TO LATEST**; or fork `ioBroker/ioBroker.repositories` and run
-   `npm run addToLatest -- --name go-e-wallbox --type energy`, then open a pull request.
-3. For **stable**: open a test thread in the ioBroker forum, collect feedback, then
-   `npm run addToStable -- --name go-e-wallbox --version <version>` in the fork and open a pull request.
+The adapter was listed in the ioBroker **latest** repository from 25 November 2026 and has been withdrawn
+([ioBroker/ioBroker.repositories#7341](https://github.com/ioBroker/ioBroker.repositories/issues/7341)). Publishing it
+there again is not planned.
 
 ## Continuous integration
 
 `.github/workflows/test-and-release.yml` uses the shared ioBroker actions. `check-and-lint` runs type check, lint and
 package tests; `adapter-tests` runs unit and integration tests on Node.js 22, 24 and 26 under Linux, Windows and
-macOS. For version tags `deploy` publishes to npm with trusted publishing (no npm token) and creates the GitHub
-release; `release-notes` completes it. Both use the token GitHub Actions provides and need no secret.
+macOS. For version tags `release` creates the GitHub release with the package file and the release notes. It uses
+the token GitHub Actions provides and needs no secret; nothing is published to npm.
 
 ## Dependency updates
 
